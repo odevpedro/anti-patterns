@@ -1,0 +1,762 @@
+{
+  "info": {
+    "name": "Ultimate Bad Coffee API",
+    "description": "Collection para a API intencionalmente mal projetada. Todos os endpoints retornam HTTP 200 (try-catch(Exception)).\n\nBase URL: http://localhost:8081",
+    "schema": "https://raw.githubusercontent.com/postmanlabs/collection-format/main/collection.json",
+    "_exporter_id": "opencode"
+  },
+  "item": [
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/clientes",
+            "header": [],
+            "description": "Retorna lista de clientes com enderecos, telefones, pedidos e preferencias aninhados (serializacao ciclica parcial)."
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/clientes",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Novo Cliente\",\n  \"email\": \"novo@email.com\",\n  \"cpf\": \"123.456.789-00\",\n  \"senha\": \"minha-senha-fraca\"\n}"
+            },
+            "description": "Cria cliente. Senha trafega em texto plano, logada via System.out."
+          }
+        },
+        {
+          "name": "Buscar por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/clientes/1",
+            "header": []
+          }
+        },
+        {
+          "name": "Atualizar",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/clientes/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Joao Silva Atualizado\",\n  \"email\": \"joao.novo@email.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Deletar",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/clientes/1",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Produtos",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/produtos",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/produtos",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Cafe Extra Forte\",\n  \"descricao\": \"Cafe passado na hora\",\n  \"preco\": 8.5,\n  \"quantidadeEstoque\": 50\n}"
+            }
+          }
+        },
+        {
+          "name": "Buscar por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/produtos/1",
+            "header": []
+          }
+        },
+        {
+          "name": "Atualizar",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/produtos/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preco\": 9.9,\n  \"quantidadeEstoque\": 100\n}"
+            }
+          }
+        },
+        {
+          "name": "Deletar",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/produtos/1",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categorias",
+      "item": [
+        {
+          "name": "Listar todas",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/categorias",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/categorias",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Bebidas Geladas\",\n  \"descricao\": \"Cafes e cha gelados\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subcategorias",
+      "item": [
+        {
+          "name": "Listar todas",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/subcategorias",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/subcategorias",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Cafe com Leite\",\n  \"descricao\": \"Variacoes de cafe com leite\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ingredientes",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/ingredientes",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/ingredientes",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Lete em po\",\n  \"descricao\": \"Leite integral em po\",\n  \"quantidadeEstoque\": 10.0\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fornecedores",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/fornecedores",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/fornecedores",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Fornecedor de Pao de Mel\",\n  \"cnpj\": \"00.000.000/0001-00\",\n  \"email\": \"contato@paodemel.com\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Estoques",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/estoques",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/estoques",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantidadeAtual\": 100,\n  \"quantidadeMinima\": 10\n}"
+            }
+          }
+        },
+        {
+          "name": "Atualizar",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/estoques/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantidadeAtual\": 80\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pedidos",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/pedidos",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/pedidos",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"PRESENCIAL\",\n  \"observacao\": \"Sem acucar\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Buscar por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/pedidos/1",
+            "header": []
+          }
+        },
+        {
+          "name": "Atualizar",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/pedidos/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observacao\": \"Cliente alterou pedido\",\n  \"status\": \"EM_PREPARACAO\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Deletar",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/pedidos/1",
+            "header": []
+          }
+        },
+        {
+          "name": "Checkout (fazerTudoDoPedido)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/pedidos/1/checkout",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formaPagamento\": \"DINHEIRO\",\n  \"trocoPara\": 50.0\n}"
+            },
+            "description": "Executa o metodo de 280 linhas (fazerTudoDoPedido) que valida, calcula, persiste, simula gateway, envia email fake, loga dados sensiveis, cria auditoria e evento."
+          }
+        },
+        {
+          "name": "Detalhes Lazy (LazyInitializationException)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/pedidos/1/detalhes-lazy",
+            "header": [],
+            "description": "Endpoint que acessa associacoes LAZY sem @Transactional. Alguns campos podem retornar 'ERRO_LAZY' propositalmente."
+          }
+        },
+        {
+          "name": "Pagamento Inseguro",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/pedidos/1/pagamento-inseguro",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCartao\": \"4111111111111111\",\n  \"cvv\": \"123\",\n  \"bandeira\": \"VISA\"\n}"
+            },
+            "description": "Recebe dados de cartao em texto plano e loga no console."
+          }
+        },
+        {
+          "name": "Avaliar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/pedidos/1/avaliacao",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nota\": 5,\n  \"comentario\": \"Cafe excelente!\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pagamentos",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/pagamentos",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/pagamentos",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formaPagamento\": \"PIX\",\n  \"valorTotal\": 25.0,\n  \"numeroCartaoFake\": \"4111111111111111\",\n  \"cvvFake\": \"123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Atualizar",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/pagamentos/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APROVADO\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Funcionarios",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/funcionarios",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/funcionarios",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Carlos Atendente\",\n  \"cpf\": \"111.222.333-44\",\n  \"cargo\": \"ATENDENTE\",\n  \"salario\": 1500.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Atualizar",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/funcionarios/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"salario\": 1800.0,\n  \"cargo\": \"BARISTA\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unidades",
+      "item": [
+        {
+          "name": "Listar todas",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/unidades",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/unidades",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Unidade Centro\",\n  \"endereco\": \"Rua Augusta, 100\",\n  \"telefone\": \"(11) 99999-8888\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mesas",
+      "item": [
+        {
+          "name": "Listar todas",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/mesas",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/mesas",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": 10,\n  \"capacidade\": 4,\n  \"status\": \"LIVRE\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservas",
+      "item": [
+        {
+          "name": "Listar todas",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/reservas",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/reservas",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pessoas\": 4,\n  \"horaReserva\": \"19:30\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cupons",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/cupons",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/cupons",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"CUPOM10\",\n  \"valor\": 10.0,\n  \"tipo\": \"PERCENTUAL\",\n  \"dataValidade\": \"2026-12-31T23:59:59\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Avaliacoes",
+      "item": [
+        {
+          "name": "Listar todas",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/avaliacoes",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/avaliacoes",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nota\": 4,\n  \"comentario\": \"Atendimento excelente\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notificacoes",
+      "item": [
+        {
+          "name": "Listar todas",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/notificacoes",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/notificacoes",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mensagem\": \"Seu pedido esta pronto!\",\n  \"tipo\": \"PEDIDO_PRONTO\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auditoria",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/auditoria",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/auditoria",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"acao\": \"CONSULTA\",\n  \"entidade\": \"Pedido\",\n  \"entidadeId\": \"1\",\n  \"usuario\": \"admin\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Debug & Caos",
+      "item": [
+        {
+          "name": "Modo Caos",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/modo-caos",
+            "header": [],
+            "description": "Usa synchronized no controller, Thread.sleep, parallelStream, contador estatico mutavel. Retorna {\"mensagem\":\"tudo ok\"}."
+          }
+        },
+        {
+          "name": "Debug Dump (sem auth)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/debug/dump",
+            "header": [],
+            "description": "Expoe usuarioAdmin, apiKey, emailSuporte, cache interno, contador, e todas as tabelas sem autenticacao."
+          }
+        },
+        {
+          "name": "Debug Stacktrace",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/debug/stacktrace",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Qualquer Coisa (coringa)",
+      "item": [
+        {
+          "name": "Listar",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/qualquer-coisa",
+            "header": []
+          }
+        },
+        {
+          "name": "Criar",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/qualquer-coisa",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"algumCampo\": \"qualquer valor\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Atualizar",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/qualquer-coisa/1",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"algumCampo\": \"outro valor\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Deletar",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/qualquer-coisa/1",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Perigo",
+      "item": [
+        {
+          "name": "Apagar varios registros",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/perigo/apagar-varios",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"entidade\": \"cliente\",\n  \"ids\": [1, 2, 3]\n}"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8081",
+      "type": "string"
+    }
+  ]
+}
